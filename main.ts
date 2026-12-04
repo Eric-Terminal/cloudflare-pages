@@ -224,7 +224,7 @@ const LOCALE_COPY: Record<Language, LocaleCopy> = {
       "You cleared five rounds, but there was never an allow path.",
       "Every captcha you clicked was just part of the show.",
       "Next time you see \"Verification 98%\", question the page motive first.",
-      "P.S. I'm too lazy to build a real homepage (just kidding, I redesigned the UI 3 times and made about 100 commits, but the trolling never changed), but there is a real blog you can check out: <a href=\"https://blog.ericterminal.com\" target=\"_blank\" style=\"color: #8ab7ff; text-decoration: underline;\">blog.ericterminal.com</a>, plus my <a href=\"/pgp/\" style=\"color: #8ab7ff; text-decoration: underline;\">PGP public key</a>. No scam this time, seriously.",
+      "P.S. I'm too lazy to build a real homepage (just kidding, I redesigned the UI 3 times and made about 100 commits, but the trolling never changed), but there is a real blog you can check out: <a href=\"https://blog.ericterminal.com\" target=\"_blank\" style=\"color: #8ab7ff; text-decoration: underline;\">blog.ericterminal.com</a>, plus my <a href=\"/pgp/\" style=\"color: #8ab7ff; text-decoration: underline;\">PGP public keys</a>. No scam this time, seriously.",
     ],
     stageCopy: {
       "cf-1": {

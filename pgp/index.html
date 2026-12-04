@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eric Terminal 的 OpenPGP 公钥</title>
     <link rel="icon" type="image/png" href="https://assets.ericterminal.com/logo-transparent.png" />
-    <link rel="alternate" type="application/pgp-keys" href="/pgp.asc" />
+    <link rel="alternate" type="application/pgp-keys" title="Ed25519" href="/pgp.asc" />
+    <link rel="alternate" type="application/pgp-keys" title="Ed448" href="/pgp-ed448.asc" />
     <style>
       :root {
         --bg: #f7fafc;
@@ -138,12 +139,6 @@
         box-shadow: 0 12px 28px rgba(47, 103, 216, 0.22);
       }
 
-      .button.secondary {
-        color: var(--green);
-        background: rgba(232, 247, 241, 0.9);
-        border: 1px solid rgba(22, 116, 92, 0.2);
-      }
-
       .key-panel {
         display: grid;
         gap: 18px;
@@ -157,6 +152,15 @@
       .fields {
         display: grid;
         gap: 14px;
+      }
+
+      .key-panel + .key-panel,
+      .key-panel + .note {
+        margin-top: 22px;
+      }
+
+      .key-panel h2 {
+        margin: 0;
       }
 
       .field {
@@ -243,33 +247,19 @@
       </nav>
 
       <section class="hero" aria-labelledby="pgp-title">
-        <p class="eyebrow">OpenPGP Public Key</p>
+        <p class="eyebrow">OpenPGP Public Keys</p>
         <h1 id="pgp-title">Eric Terminal 的 OpenPGP 公钥</h1>
         <p class="summary">
-          这个页面用于人工核对身份信息；自动发现公钥时，请优先使用已经部署好的 WKD。
+          给 ericterminal@ericterminal.com 发加密消息时，两把公钥都支持 Kyber-1024 + X448 混合加密。也可以通过 WKD 按邮箱查找公钥。
         </p>
-        <div class="actions">
-          <a
-            class="button primary"
-            href="/pgp.asc"
-            download="eric-terminal-DDFFBE9D6D4ADA9CD70BC36D8C9DD07C93EDF17F.asc"
-          >
-            下载公钥
-          </a>
-          <a class="button secondary" href="https://keys.openpgp.org/vks/v1/by-email/ericterminal@ericterminal.com">
-            keys.openpgp.org
-          </a>
-        </div>
       </section>
 
-      <section class="key-panel" aria-label="公钥信息">
+      <section class="key-panel" aria-labelledby="ed25519">
+        <h2 id="ed25519">Ed25519 · Git 提交签名</h2>
+        <p class="note">原有的 X25519 加密子密钥仍可使用。如果你已经导入过这把公钥，重新导入即可获取新的混合加密子密钥。</p>
         <div class="fields">
           <div class="field">
-            <span class="label">邮箱</span>
-            <code>ericterminal@ericterminal.com</code>
-          </div>
-          <div class="field">
-            <span class="label">指纹</span>
+            <span class="label">主密钥指纹</span>
             <code class="fingerprint">DDFF BE9D 6D4A DA9C D70B C36D 8C9D D07C 93ED F17F</code>
           </div>
           <div class="field">
@@ -277,11 +267,29 @@
             <code>curl -fsSL https://ericterminal.com/pgp.asc | gpg --import</code>
           </div>
         </div>
-        <p class="note">
-          <strong>请核对指纹。</strong>
-          页面和下载文件只负责分发公钥；真正信任某个身份前，仍应通过独立渠道确认指纹。
-        </p>
+        <div class="actions">
+          <a class="button primary" href="/pgp.asc" download="eric-terminal-DDFFBE9D6D4ADA9CD70BC36D8C9DD07C93EDF17F.asc">下载 Ed25519 公钥</a>
+        </div>
       </section>
+
+      <section class="key-panel" aria-labelledby="ed448">
+        <h2 id="ed448">Ed448</h2>
+        <div class="fields">
+          <div class="field">
+            <span class="label">主密钥指纹</span>
+            <code class="fingerprint">81DC FE4D 6FAB 6E70 AC1A DDF1 BD0A B3DF B9FA 1221 A87E 05D4 43FF 9995 FA98 0F8B</code>
+          </div>
+          <div class="field">
+            <span class="label">导入命令</span>
+            <code>curl -fsSL https://ericterminal.com/pgp-ed448.asc | gpg --import</code>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="/pgp-ed448.asc" download="eric-terminal-81DCFE4D6FAB6E70AC1ADDF1BD0AB3DFB9FA1221A87E05D443FF9995FA980F8B.asc">下载 Ed448 公钥</a>
+        </div>
+      </section>
+
+      <p class="note"><strong>请核对指纹。</strong> 信任公钥前，请通过独立渠道确认完整指纹。两把公钥也公布在<a href="https://blog.ericterminal.com/blog/contact.md">博客联系页</a>。</p>
     </main>
   </body>
 </html>
