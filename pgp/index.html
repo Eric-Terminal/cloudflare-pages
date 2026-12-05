@@ -6,7 +6,7 @@
     <title>Eric Terminal · OpenPGP 公钥</title>
     <meta
       name="description"
-      content="Eric Terminal 的 OpenPGP 公钥目录（Ed25519 与 Ed448），支持 Kyber-1024 + X448 后量子混合加密及 WKD 自动检索。"
+      content="Eric Terminal OpenPGP Public Keys (Ed25519 & Ed448)"
     />
     <link rel="icon" type="image/png" href="https://assets.ericterminal.com/logo-transparent.png" />
     <link rel="alternate" type="application/pgp-keys" title="Ed25519" href="/pgp.asc" />
@@ -54,9 +54,6 @@
         --emerald: #0b6e4f;
         --emerald-soft: rgba(11, 110, 79, 0.08);
         --emerald-border: rgba(11, 110, 79, 0.24);
-        --amber-ink: #7c4a0d;
-        --amber-soft: rgba(180, 105, 14, 0.07);
-        --amber-border: rgba(180, 105, 14, 0.24);
         --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.05);
         --font-sans:
           Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
@@ -87,9 +84,6 @@
         --emerald: #34d399;
         --emerald-soft: rgba(16, 185, 129, 0.12);
         --emerald-border: rgba(52, 211, 153, 0.28);
-        --amber-ink: #fcd34d;
-        --amber-soft: rgba(245, 158, 11, 0.1);
-        --amber-border: rgba(251, 191, 36, 0.26);
         --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.32);
         color-scheme: dark;
       }
@@ -274,29 +268,11 @@
       }
 
       h1 {
-        margin: 0 0 12px;
-        font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+        margin: 0;
+        font-size: clamp(1.75rem, 3.2vw, 2.35rem);
         line-height: 1.2;
         letter-spacing: -0.02em;
         font-weight: 800;
-      }
-
-      .lead {
-        margin: 0;
-        max-width: 68ch;
-        color: var(--ink-secondary);
-        font-size: 1.02rem;
-        line-height: 1.72;
-      }
-
-      .lead code {
-        padding: 2px 6px;
-        border-radius: 5px;
-        background: var(--surface-subtle);
-        border: 1px solid var(--line);
-        font-family: var(--font-mono);
-        font-size: 0.88em;
-        color: var(--ink);
       }
 
       /* WKD 快速查询横幅 */
@@ -305,19 +281,13 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 14px 20px;
-        padding: 16px 20px;
+        gap: 12px 20px;
+        padding: 14px 18px;
         margin-bottom: 24px;
         border-radius: 14px;
         border: 1px solid var(--line);
         background: var(--surface);
         box-shadow: var(--shadow-card);
-      }
-
-      .wkd-info {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
       }
 
       .wkd-title {
@@ -330,20 +300,14 @@
       }
 
       .wkd-title span {
-        padding: 1px 7px;
+        padding: 2px 8px;
         border-radius: 5px;
         background: var(--accent-soft);
         border: 1px solid var(--accent-border);
         color: var(--accent);
         font-family: var(--font-mono);
-        font-size: 0.74rem;
+        font-size: 0.75rem;
         font-weight: 600;
-      }
-
-      .wkd-desc {
-        margin: 0;
-        color: var(--ink-muted);
-        font-size: 0.85rem;
       }
 
       /* 密钥主卡片：显式限制单列网格最小宽度为 0，防止长代码行撑破移动端视口 */
@@ -367,20 +331,12 @@
 
       .card-head {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 16px 24px;
+        gap: 14px 24px;
         padding-bottom: 18px;
         border-bottom: 1px solid var(--line);
-      }
-
-      .card-title-group {
-        flex: 1 1 360px;
-        min-width: 0;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 8px;
       }
 
       .title-row {
@@ -427,13 +383,6 @@
         font-family: var(--font-mono);
         font-weight: 600;
         font-size: 0.75rem;
-      }
-
-      .card-note {
-        margin: 0;
-        color: var(--ink-secondary);
-        font-size: 0.92rem;
-        line-height: 1.62;
       }
 
       .head-actions {
@@ -768,43 +717,6 @@
         overflow-x: auto;
       }
 
-      /* 底部独立核验提示 */
-      .verify-footer {
-        margin-top: 24px;
-        padding: 16px 20px;
-        border-radius: 12px;
-        border: 1px solid var(--amber-border);
-        background: var(--amber-soft);
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        font-size: 0.92rem;
-        line-height: 1.65;
-        color: var(--ink-secondary);
-      }
-
-      .verify-icon {
-        width: 20px;
-        height: 20px;
-        color: var(--amber-ink);
-        flex-shrink: 0;
-        margin-top: 2px;
-      }
-
-      .verify-footer strong {
-        color: var(--amber-ink);
-      }
-
-      .verify-footer a {
-        color: var(--ink);
-        font-weight: 600;
-        text-underline-offset: 3px;
-      }
-
-      .verify-footer a:hover {
-        color: var(--accent);
-      }
-
       :focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
@@ -857,10 +769,6 @@
         .key-card {
           padding: 18px;
           gap: 16px;
-        }
-
-        .card-title-group {
-          flex-basis: 100%;
         }
 
         .head-actions {
@@ -923,7 +831,6 @@
           <span class="brand-path">/ pgp</span>
         </a>
         <nav class="nav-actions" aria-label="页面导航">
-          <a class="nav-link" href="https://blog.ericterminal.com/blog/contact.md">博客联系页</a>
           <a class="nav-link" href="/">返回主页</a>
           <button
             id="theme-toggle"
@@ -946,22 +853,15 @@
       <section class="hero" aria-labelledby="pgp-title">
         <div class="status-badge">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>OpenPGP · Kyber-1024 Hybrid · WKD</span>
+          <span>Ed25519 · Ed448 · Kyber-1024</span>
         </div>
-        <h1 id="pgp-title">Eric Terminal 的 OpenPGP 公钥</h1>
-        <p class="lead">
-          用于验证 Git 提交签名，或向 <code>ericterminal@ericterminal.com</code> 发送端到端加密消息。两把公钥均配备
-          <code>Kyber-1024 + X448</code> 混合加密子密钥，支持通过 WKD 按邮箱自动检索。
-        </p>
+        <h1 id="pgp-title">OpenPGP 公钥</h1>
       </section>
 
-      <section class="wkd-banner" aria-label="WKD 自动检索">
-        <div class="wkd-info">
-          <div class="wkd-title">
-            WKD 按邮箱获取
-            <span>openpgpkey.ericterminal.com</span>
-          </div>
-          <p class="wkd-desc">支持现代邮件客户端与 GnuPG 自动拉取最新公钥环</p>
+      <section class="wkd-banner" aria-label="WKD">
+        <div class="wkd-title">
+          WKD
+          <span>openpgpkey.ericterminal.com</span>
         </div>
         <div class="cmd-bar">
           <code><span class="cmd-prompt">$</span>gpg --locate-external-keys ericterminal@ericterminal.com</code>
@@ -983,15 +883,10 @@
         <!-- 主力密钥：Ed25519 -->
         <article class="key-card" aria-labelledby="ed25519-heading">
           <div class="card-head">
-            <div class="card-title-group">
-              <div class="title-row">
-                <h2 id="ed25519-heading">Ed25519</h2>
-                <span class="tag tag-primary">主力密钥 · Git 提交签名</span>
-                <span class="tag tag-algo">Ed25519 + Kyber-1024</span>
-              </div>
-              <p class="card-note">
-                原有的 X25519 加密子密钥仍可正常使用。如果你此前已经导入过这把公钥，重新导入即可获取新增的混合加密子密钥。
-              </p>
+            <div class="title-row">
+              <h2 id="ed25519-heading">Ed25519</h2>
+              <span class="tag tag-primary">Primary · Git Signing</span>
+              <span class="tag tag-algo">Kyber-1024 + X25519</span>
             </div>
             <div class="head-actions">
               <a
@@ -1052,19 +947,19 @@
                   <span class="key-algo">cv25519</span>
                   <span class="key-cap">[E]</span>
                   <span class="key-meta-sep">·</span>
-                  <span>兼容加密子密钥</span>
+                  <span>2026-02-08</span>
                 </li>
                 <li>
                   <span class="key-role">sub</span>
                   <span class="key-algo">ky1024_cv448</span>
                   <span class="key-cap">[E]</span>
                   <span class="key-meta-sep">·</span>
-                  <span>后量子混合加密</span>
+                  <span>2026-12-04</span>
                 </li>
               </ul>
             </div>
             <div class="spec-panel">
-              <span class="block-label">已绑定邮箱 (UID)</span>
+              <span class="block-label">UID</span>
               <ul class="uid-list">
                 <li>ericterminal@ericterminal.com</li>
                 <li>ericterminal@gmail.com</li>
@@ -1181,15 +1076,10 @@ nWgB
         <!-- 下一代密钥：Ed448 -->
         <article class="key-card" aria-labelledby="ed448-heading">
           <div class="card-head">
-            <div class="card-title-group">
-              <div class="title-row">
-                <h2 id="ed448-heading">Ed448</h2>
-                <span class="tag tag-pq">后量子就绪 · Next-Gen</span>
-                <span class="tag tag-algo">Ed448 + Kyber-1024/X448</span>
-              </div>
-              <p class="card-note">
-                采用 Ed448 高强度主签名密钥与 Kyber-1024 + X448 混合加密子密钥，适用于支持新版 GnuPG / LibrePGP 规范的环境。
-              </p>
+            <div class="title-row">
+              <h2 id="ed448-heading">Ed448</h2>
+              <span class="tag tag-pq">Post-Quantum</span>
+              <span class="tag tag-algo">Kyber-1024 + X448</span>
             </div>
             <div class="head-actions">
               <a
@@ -1250,12 +1140,12 @@ nWgB
                   <span class="key-algo">ky1024_cv448</span>
                   <span class="key-cap">[E]</span>
                   <span class="key-meta-sep">·</span>
-                  <span>后量子混合加密</span>
+                  <span>2026-12-04</span>
                 </li>
               </ul>
             </div>
             <div class="spec-panel">
-              <span class="block-label">已绑定邮箱 (UID)</span>
+              <span class="block-label">UID</span>
               <ul class="uid-list">
                 <li>ericterminal@ericterminal.com</li>
                 <li>ericterminal@gmail.com</li>
@@ -1372,19 +1262,6 @@ nIABxAwefn2jpR0Zk8Jh/ddFvr8dCqGxKeih9ymvX4KTna62j6ffXHwXIefSnjTO
           </details>
         </article>
       </div>
-
-      <aside class="verify-footer" aria-label="指纹核验提醒">
-        <svg class="verify-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <path d="m9 12 2 2 4-4"></path>
-        </svg>
-        <div>
-          <strong>请核对完整指纹。</strong>
-          信任公钥前，请通过独立渠道交叉确认指纹。两把公钥同步公布在
-          <a href="https://blog.ericterminal.com/blog/contact.md">博客联系页</a>，也可前往
-          <a href="https://github.com/Eric-Terminal">GitHub (@Eric-Terminal)</a> 对照签名提交记录。
-        </div>
-      </aside>
     </main>
 
     <script>
