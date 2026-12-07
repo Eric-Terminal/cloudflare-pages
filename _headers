@@ -9,3 +9,9 @@
   Content-Disposition: attachment; filename="eric-terminal-81DCFE4D6FAB6E70AC1ADDF1BD0AB3DFB9FA1221A87E05D443FF9995FA980F8B.asc"
   Cache-Control: no-cache
   Access-Control-Allow-Origin: *
+
+/pgp-v6.asc
+  Content-Type: application/pgp-keys
+  Content-Disposition: attachment; filename="eric-terminal-05A0D3574B093D805C8C5429AD8B746F67A02909AE4E065ED2F986A6F4DEA797.asc"
+  Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
